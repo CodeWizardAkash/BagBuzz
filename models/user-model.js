@@ -1,7 +1,11 @@
 const mongoose = require('mongoose');
 
 const userSchema = mongoose.userSchema({
-    fullname: String,
+    fullname: {
+        type: String,
+        minLength: 3,
+        trim: true
+    },
     email: String,
     password: String,
     cart: {
